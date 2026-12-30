@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحاسبة العلمية | غسان عبدالله</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #101318;
+      --panel: #181d25;
+      --num-btn: #232934;
+      --sci-btn: #1c222d;
+      --op-btn: #2f3d57;
+      --accent: #4f8ef7;
+      --accent-text: #ffffff;
+      --clear-btn: #4b2831;
+      --clear-text: #ff8f9c;
+      --text-primary: #f3f6fa;
+      --text-secondary: #9aa6b8;
+      --divider: #262e3b;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.7;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--op-btn));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: var(--panel);
+      color: var(--text-primary);
+      border: 1px solid var(--divider);
+      padding: 8px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .nav-btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .nav-btn.primary:hover {
+      opacity: 0.92;
+      color: var(--accent-text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      padding: 40px 0;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--op-btn);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--divider);
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cta-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .cta-secondary {
+      background: var(--panel);
+      color: var(--text-primary);
+    }
+
+    .theme-strip {
+      background: var(--panel);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .theme-strip-title {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .theme-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--divider);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-pill.active {
+      background: var(--op-btn);
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .theme-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Phone Simulator */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg);
+      border: 6px solid var(--divider);
+      border-radius: 34px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      direction: ltr;
+    }
+
+    .phone-notch {
+      width: 96px;
+      height: 6px;
+      background: var(--divider);
+      border-radius: 999px;
+      margin: 2px auto 12px;
+    }
+
+    .calc-topbar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .calc-chip {
+      background: var(--panel);
+      color: var(--text-secondary);
+      border: none;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .calc-chip.active {
+      background: var(--op-btn);
+      color: var(--accent);
+    }
+
+    .calc-screen {
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 14px 16px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calc-history {
+      width: 100%;
+      max-height: 110px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--divider);
+      display: none;
+    }
+
+    .calc-history.open {
+      display: block;
+    }
+
+    .hist-item {
+      text-align: right;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hist-item:hover {
+      background: var(--bg);
+    }
+
+    .hist-expr {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .hist-res {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .calc-expr {
+      width: 100%;
+      text-align: right;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .calc-preview {
+      width: 100%;
+      text-align: right;
+      font-size: 16px;
+      color: var(--text-secondary);
+      min-height: 24px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .calc-preview.error {
+      color: var(--clear-text);
+    }
+
+    .sci-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sci-grid.hidden {
+      display: none;
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 13px;
+      height: 44px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-primary);
+      background: var(--num-btn);
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn.sci {
+      background: var(--sci-btn);
+      height: 36px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .btn.op {
+      background: var(--op-btn);
+      color: var(--accent);
+    }
+
+    .btn.op-plain {
+      background: var(--op-btn);
+      color: var(--text-primary);
+    }
+
+    .btn.clear {
+      background: var(--clear-btn);
+      color: var(--clear-text);
+    }
+
+    .btn.eq {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 20px;
+    }
+
+    .btn.span-2 {
+      grid-column: span 2;
+    }
+
+    .btn.second-active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* Sections */
+    .section {
+      padding: 36px 0;
+      border-top: 1px solid var(--divider);
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--divider);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--divider);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .about-item span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .about-item strong {
+      font-size: 17px;
+      color: var(--text-primary);
+    }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .steps li {
+      background: var(--panel);
+      border: 1px solid var(--divider);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .steps li strong {
+      color: var(--text-primary);
+    }
+
+    code {
+      background: var(--bg);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--divider);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .modal-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--divider);
+      font-size: 14px;
+    }
+
+    .modal-row span {
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">∑</div>
+        <div>
+          <h1>الحاسبة العلمية</h1>
+          <span>الإصدار 1.0.0 • تطوير غسان عبدالله</span>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-btn" href="#features">المميزات</a>
+        <a class="nav-btn" href="#install">التثبيت</a>
+        <button class="nav-btn" onclick="openModal('aboutModal')">حول التطبيق</button>
+        <a class="nav-btn primary" href="app-debug.apk" download>تحميل APK</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge">تطبيق أندرويد مجاني • يعمل بدون إنترنت</div>
+        <h2>حاسبة علمية متكاملة لحل المعادلات بدقة وسرعة</h2>
+        <p>
+          تطبيق <strong>الحاسبة العلمية</strong> من تطوير <strong>غسان عبدالله</strong> يجمع بين البساطة والقوة:
+          يدعم الكسور والضرب الضمني، الدوال المثلثية والعكسية، الجذور والأسس، سجل العمليات، و8 ثيمات داكنة وفاتحة.
+        </p>
+
+        <div class="cta-row">
+          <a class="cta-btn cta-primary" href="app-debug.apk" download>تحميل تطبيق الأندرويد (APK)</a>
+          <button class="cta-btn cta-secondary" onclick="openModal('aboutModal')">معلومات المطور</button>
+        </div>
+
+        <div class="theme-strip">
+          <div class="theme-strip-title">جرّب ألوان وثيمات التطبيق (تُحفظ تلقائياً):</div>
+          <div class="theme-list" id="themeList"></div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone" aria-label="محاكاة الحاسبة العلمية">
+          <div class="phone-notch"></div>
+          <div class="calc-topbar">
+            <button class="calc-chip active" id="degBtn">DEG</button>
+            <button class="calc-chip active" id="sciToggleBtn">علمية</button>
+            <button class="calc-chip" id="histToggleBtn">السجل (0)</button>
+            <button class="calc-chip" onclick="openModal('aboutModal')">حول</button>
+          </div>
+
+          <div class="calc-screen">
+            <div class="calc-history" id="calcHistory"></div>
+            <div class="calc-expr" id="calcExpr">0</div>
+            <div class="calc-preview" id="calcPreview">&nbsp;</div>
+          </div>
+
+          <div class="sci-grid" id="sciGrid">
+            <button class="btn sci op" id="secondBtn">2nd</button>
+            <button class="btn sci" data-fn="sin" data-alt="asin">sin</button>
+            <button class="btn sci" data-fn="cos" data-alt="acos">cos</button>
+            <button class="btn sci" data-fn="tan" data-alt="atan">tan</button>
+            <button class="btn sci" data-fn="log" data-alt="10pow">log</button>
+            <button class="btn sci" data-fn="ln" data-alt="exp">ln</button>
+
+            <button class="btn sci" data-fn="sqrt" data-alt="cbrt">√</button>
+            <button class="btn sci" data-fn="sq" data-alt="cb">x²</button>
+            <button class="btn sci" data-val="^">xʸ</button>
+            <button class="btn sci" data-fn="fact" data-alt="mod">x!</button>
+            <button class="btn sci" data-action="inv">1/x</button>
+            <button class="btn sci" data-val="abs(">|x|</button>
+
+            <button class="btn sci" data-val="(">(</button>
+            <button class="btn sci" data-val=")">)</button>
+            <button class="btn sci" data-val="π">π</button>
+            <button class="btn sci" data-val="e">e</button>
+            <button class="btn sci" data-val="%">%</button>
+            <button class="btn sci op" data-val="Ans">Ans</button>
+          </div>
+
+          <div class="num-grid">
+            <button class="btn clear" data-action="clear">C</button>
+            <button class="btn op-plain" data-action="back">⌫</button>
+            <button class="btn op" data-val="÷">÷</button>
+            <button class="btn op" data-val="×">×</button>
+
+            <button class="btn" data-val="7">7</button>
+            <button class="btn" data-val="8">8</button>
+            <button class="btn" data-val="9">9</button>
+            <button class="btn op" data-val="-">−</button>
+
+            <button class="btn" data-val="4">4</button>
+            <button class="btn" data-val="5">5</button>
+            <button class="btn" data-val="6">6</button>
+            <button class="btn op" data-val="+">+</button>
+
+            <button class="btn" data-val="1">1</button>
+            <button class="btn" data-val="2">2</button>
+            <button class="btn" data-val="3">3</button>
+            <button class="btn eq" data-action="eq">=</button>
+
+            <button class="btn span-2" data-val="0">0</button>
+            <button class="btn" data-val=".">.</button>
+            <button class="btn op-plain" data-action="sign">±</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="section-title">مميزات التطبيق</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <h3>دوال علمية وعكسية</h3>
+          <p>تشمل sin و cos و tan ومعكوساتها عبر زر 2nd، إضافة إلى log و ln و 10ˣ و eˣ والجذر التربيعي والتكعيبي.</p>
+        </div>
+        <div class="card">
+          <h3>معادلات وكسور دقيقة</h3>
+          <p>دعم الضرب الضمني مثل 2(3) و 2π، وزر 1/x و |x| و mod و Ans، مع اتجاه LTR ثابت للأرقام والرموز الرياضية.</p>
+        </div>
+        <div class="card">
+          <h3>8 ثيمات داكنة وفاتحة</h3>
+          <p>تبديل فوري بين 4 ألوان داكنة و4 ألوان فاتحة مريحة للعين مع حفظ اختيار المستخدم تلقائياً.</p>
+        </div>
+        <div class="card">
+          <h3>سجل العمليات</h3>
+          <p>يعرض العمليات السابقة مع إمكانية النقر على أي عملية لإعادتها إلى الشاشة ومتابعة الحساب عليها.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <h2 class="section-title">طريقة التثبيت والرفع على GitHub Pages</h2>
+      <ul class="steps">
+        <li><strong>1. تثبيت التطبيق على أندرويد:</strong> اضغط على زر <code>تحميل APK</code> ثم افتح ملف <code>app-debug.apk</code> ووافق على التثبيت من هذا المصدر.</li>
+        <li><strong>2. رفع الموقع على GitHub:</strong> أنشئ مستودعاً عاماً (Public) وارفع فيه هذا الملف باسم <code>index.html</code> وبجانبه ملف <code>app-debug.apk</code>.</li>
+        <li><strong>3. تفعيل الرابط المباشر:</strong> من إعدادات المستودع ادخل إلى <code>Settings → Pages</code> واختر الفرع <code>main</code> ثم اضغط <code>Save</code>.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="about">
+      <h2 class="section-title">حول التطبيق</h2>
+      <div class="about-grid">
+        <div class="about-item">
+          <span>اسم التطبيق</span>
+          <strong>الحاسبة العلمية</strong>
+        </div>
+        <div class="about-item">
+          <span>المطور</span>
+          <strong>غسان عبدالله</strong>
+        </div>
+        <div class="about-item">
+          <span>رقم الإصدار</span>
+          <strong>1.0.0</strong>
+        </div>
+        <div class="about-item">
+          <span>النظام المدعوم</span>
+          <strong>Android 7.0 فأعلى</strong>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      جميع الحقوق محفوظة © 2026 — <strong>غسان عبدالله</strong> • تطبيق الحاسبة العلمية (الإصدار 1.0.0)
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="aboutModal" onclick="if(event.target===this) closeModal('aboutModal')">
+    <div class="modal">
+      <h3>حول التطبيق</h3>
+      <div class="modal-row"><span>اسم التطبيق</span><strong>الحاسبة العلمية</strong></div>
+      <div class="modal-row"><span>رقم الإصدار</span><strong>1.0.0</strong></div>
+      <div class="modal-row"><span>المطور</span><strong>غسان عبدالله</strong></div>
+      <p style="margin-top:12px; font-size:14px; color:var(--text-secondary);">
+        حاسبة علمية متكاملة تدعم العمليات الأساسية والعلمية، الدوال المثلثية والعكسية، الجذور والأسس، سجل العمليات، وتخصيص الثيمات الداكنة والفاتحة.
+      </p>
+      <div class="modal-actions">
+        <button class="nav-btn primary" onclick="closeModal('aboutModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themes = [
+      { id: "dark_blue", name: "أزرق داكن", bg: "#101318", panel: "#181d25", numBtn: "#232934", sciBtn: "#1c222d", opBtn: "#2f3d57", accent: "#4f8ef7", clearBtn: "#4b2831", clearText: "#ff8f9c", textPrimary: "#f3f6fa", textSecondary: "#9aa6b8", divider: "#262e3b" },
+      { id: "amoled_green", name: "أخضر أموليد", bg: "#000000", panel: "#0d1411", numBtn: "#161f1b", sciBtn: "#111815", opBtn: "#1b3329", accent: "#10b981", clearBtn: "#3e1c22", clearText: "#ff8595", textPrimary: "#effff7", textSecondary: "#8aa89b", divider: "#1f2e27" },
+      { id: "midnight_purple", name: "بنفسجي ليلي", bg: "#120f1c", panel: "#1b1629", numBtn: "#261f38", sciBtn: "#1e182e", opBtn: "#382b54", accent: "#9b72ff", clearBtn: "#4a2136", clearText: "#ff93b0", textPrimary: "#f5f1ff", textSecondary: "#a699c2", divider: "#2e2542" },
+      { id: "classic_amber", name: "برتقالي كلاسيك", bg: "#0e0e0e", panel: "#1a1a1a", numBtn: "#2c2c2c", sciBtn: "#202020", opBtn: "#3d3428", accent: "#ff9f0a", clearBtn: "#4a2622", clearText: "#ff8f82", textPrimary: "#ffffff", textSecondary: "#b0b0b0", divider: "#2e2e2e" },
+      { id: "clean_light", name: "فاتح نظيف", bg: "#f2f4f8", panel: "#ffffff", numBtn: "#ffffff", sciBtn: "#e6ebf2", opBtn: "#dce6f7", accent: "#2563eb", clearBtn: "#fee2e2", clearText: "#dc2626", textPrimary: "#111827", textSecondary: "#6b7280", divider: "#e5e7eb" },
+      { id: "light_emerald", name: "فاتح زمردي", bg: "#ecfdf5", panel: "#ffffff", numBtn: "#ffffff", sciBtn: "#d1fae5", opBtn: "#a7f3d0", accent: "#059669", clearBtn: "#fee2e2", clearText: "#dc2626", textPrimary: "#064e3b", textSecondary: "#047857", divider: "#d1fae5" },
+      { id: "light_lavender", name: "فاتح لافندر", bg: "#f5f3ff", panel: "#ffffff", numBtn: "#ffffff", sciBtn: "#ede9fe", opBtn: "#ddd6fe", accent: "#7c3aed", clearBtn: "#fce7f3", clearText: "#db2777", textPrimary: "#2e1065", textSecondary: "#6d28d9", divider: "#ede9fe" },
+      { id: "light_cream", name: "فاتح كريمي", bg: "#fbf7f0", panel: "#fffdf9", numBtn: "#ffffff", sciBtn: "#f3e8d7", opBtn: "#ebd6ba", accent: "#d97706", clearBtn: "#fee2e2", clearText: "#b91c1c", textPrimary: "#451a03", textSecondary: "#92400e", divider: "#f3e8d7" }
+    ];
+
+    function applyTheme(id) {
+      const t = themes.find(x => x.id === id) || themes[0];
+      const r = document.documentElement.style;
+      r.setProperty("--bg", t.bg);
+      r.setProperty("--panel", t.panel);
+      r.setProperty("--num-btn", t.numBtn);
+      r.setProperty("--sci-btn", t.sciBtn);
+      r.setProperty("--op-btn", t.opBtn);
+      r.setProperty("--accent", t.accent);
+      r.setProperty("--clear-btn", t.clearBtn);
+      r.setProperty("--clear-text", t.clearText);
+      r.setProperty("--text-primary", t.textPrimary);
+      r.setProperty("--text-secondary", t.textSecondary);
+      r.setProperty("--divider", t.divider);
+      localStorage.setItem("calc_site_theme", t.id);
+      document.querySelectorAll(".theme-pill").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === t.id);
+      });
+    }
+
+    const themeList = document.getElementById("themeList");
+    themes.forEach(t => {
+      const btn = document.createElement("button");
+      btn.className = "theme-pill";
+      btn.dataset.id = t.id;
+      btn.innerHTML = `<span class="theme-dot" style="background:${t.accent}"></span>${t.name}`;
+      btn.onclick = () => applyTheme(t.id);
+      themeList.appendChild(btn);
+    });
+    applyTheme(localStorage.getItem("calc_site_theme") || "dark_blue");
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    // Calculator Engine
+    let expr = "";
+    let lastAns = "0";
+    let isDeg = true;
+    let isSecond = false;
+    let showSci = true;
+    let showHist = false;
+    const history = [];
+
+    const exprEl = document.getElementById("calcExpr");
+    const prevEl = document.getElementById("calcPreview");
+    const histEl = document.getElementById("calcHistory");
+    const histToggleBtn = document.getElementById("histToggleBtn");
+    const degBtn = document.getElementById("degBtn");
+    const sciToggleBtn = document.getElementById("sciToggleBtn");
+    const sciGrid = document.getElementById("sciGrid");
+    const secondBtn = document.getElementById("secondBtn");
+
+    function fmt(val) {
+      if (!isFinite(val) || isNaN(val)) throw new Error("Invalid");
+      const clean = Math.abs(val) < 1e-12 ? 0 : val;
+      if (Math.abs(clean) >= 1e12 || (clean !== 0 && Math.abs(clean) < 1e-8)) {
+        return clean.toExponential(6).toUpperCase();
+      }
+      return Number(clean.toFixed(10)).toString();
+    }
+
+    function evalExpr(raw) {
+      const safeAns = lastAns.startsWith("-") ? `(${lastAns})` : lastAns;
+      const s = raw
+        .replaceAll("Ans", safeAns)
+        .replaceAll("×", "*")
+        .replaceAll("÷", "/")
+        .replaceAll("−", "-")
+        .replaceAll("√", "sqrt")
+        .replaceAll("mod", "§")
+        .replaceAll(" ", "");
+      let pos = -1, ch = 0;
+      const next = () => { ch = ++pos < s.length ? s.charCodeAt(pos) : -1; };
+      const eat = (c) => { if (ch === c) { next(); return true; } return false; };
+
+      function parseExpression() {
+        let x = parseTerm();
+        while (true) {
+          if (eat(43)) x += parseTerm();
+          else if (eat(45)) x -= parseTerm();
+          else break;
+        }
+        return x;
+      }
+
+      function parseTerm() {
+        let x = parseFactor();
+        while (true) {
+          if (eat(42)) x *= parseFactor();
+          else if (eat(47)) {
+            const d = parseFactor();
+            if (d === 0) throw new Error("DIV0");
+            x /= d;
+          } else if (eat(167)) {
+            const d = parseFactor();
+            if (d === 0) throw new Error("DIV0");
+            x %= d;
+          } else if (ch === 40 || ch === 960 || (ch >= 48 && ch <= 57) || ch === 46 || (ch >= 97 && ch <= 122)) {
+            x *= parseFactor();
+          } else break;
+        }
+        return x;
+      }
+
+      function parseFactor() {
+        if (eat(43)) return +parseFactor();
+        if (eat(45)) return -parseFactor();
+        let x;
+        const start = pos;
+        if (eat(40)) {
+          x = parseExpression();
+          if (!eat(41)) throw new Error("PAREN");
+        } else if ((ch >= 48 && ch <= 57) || ch === 46) {
+          while ((ch >= 48 && ch <= 57) || ch === 46) next();
+          if (ch === 69) {
+            next();
+            if (ch === 43 || ch === 45) next();
+            while (ch >= 48 && ch <= 57) next();
+          }
+          x = parseFloat(s.slice(start, pos));
+        } else if (eat(960)) {
+          x = Math.PI;
+        } else if (ch >= 97 && ch <= 122) {
+          while (ch >= 97 && ch <= 122) next();
+          const fn = s.slice(start, pos);
+          if (fn === "e") {
+            x = Math.E;
+          } else {
+            let arg;
+            if (eat(40)) {
+              arg = parseExpression();
+              if (!eat(41)) throw new Error("PAREN");
+            } else {
+              arg = parseFactor();
+            }
+            const toRad = a => isDeg ? a * Math.PI / 180 : a;
+            const fromRad = a => isDeg ? a * 180 / Math.PI : a;
+            switch (fn) {
+              case "sqrt": x = Math.sqrt(arg); break;
+              case "cbrt": x = Math.cbrt(arg); break;
+              case "abs": x = Math.abs(arg); break;
+              case "sin": x = Math.sin(toRad(arg)); break;
+              case "cos": x = Math.cos(toRad(arg)); break;
+              case "tan": x = Math.tan(toRad(arg)); break;
+              case "asin": x = fromRad(Math.asin(arg)); break;
+              case "acos": x = fromRad(Math.acos(arg)); break;
+              case "atan": x = fromRad(Math.atan(arg)); break;
+              case "log": x = Math.log10(arg); break;
+              case "ln": x = Math.log(arg); break;
+              case "exp": x = Math.exp(arg); break;
+              default: throw new Error("FN");
+            }
+          }
+        } else throw new Error("CHAR");
+
+        while (true) {
+          if (eat(37)) x /= 100;
+          else if (eat(33)) {
+            if (x < 0 || Math.floor(x) !== x || x > 170) throw new Error("FACT");
+            let f = 1;
+            for (let i = 2; i <= x; i++) f *= i;
+            x = f;
+          } else break;
+        }
+        if (eat(94)) x = Math.pow(x, parseFactor());
+        return x;
+      }
+
+      next();
+      const res = parseExpression();
+      if (pos < s.length) throw new Error("TRAIL");
+      return res;
+    }
+
+    function renderHistory() {
+      histToggleBtn.textContent = showHist ? "إخفاء السجل" : `السجل (${history.length})`;
+      if (!history.length) {
+        histEl.innerHTML = `<div style="text-align:center;color:var(--text-secondary);font-size:12px;padding:6px">لا توجد عمليات بعد</div>`;
+        return;
+      }
+      histEl.innerHTML = history.map((item, idx) =>
+        `<div class="hist-item" data-idx="${idx}"><div class="hist-expr">${item.e}</div><div class="hist-res">= ${item.r}</div></div>`
+      ).join("");
+      histEl.querySelectorAll(".hist-item").forEach(el => {
+        el.onclick = () => {
+          expr = history[Number(el.dataset.idx)].e;
+          showHist = false;
+          histEl.classList.remove("open");
+          render();
+        };
+      });
+    }
+
+    function render(errMsg = null) {
+      exprEl.textContent = expr || "0";
+      exprEl.scrollLeft = exprEl.scrollWidth;
+      prevEl.classList.toggle("error", Boolean(errMsg));
+      if (errMsg) {
+        prevEl.textContent = errMsg;
+      } else if (!expr) {
+        prevEl.innerHTML = "&nbsp;";
+      } else {
+        try {
+          const v = fmt(evalExpr(expr));
+          prevEl.textContent = v !== expr ? `= ${v}` : "\u00A0";
+        } catch {
+          prevEl.innerHTML = "&nbsp;";
+        }
+      }
+      renderHistory();
+    }
+
+    function updateSecondLabels() {
+      secondBtn.classList.toggle("second-active", isSecond);
+      const map = {
+        sin: ["sin", "sin⁻¹"], cos: ["cos", "cos⁻¹"], tan: ["tan", "tan⁻¹"],
+        log: ["log", "10ˣ"], ln: ["ln", "eˣ"], sqrt: ["√", "∛"],
+        sq: ["x²", "x³"], fact: ["x!", "mod"]
+      };
+      document.querySelectorAll("[data-fn]").forEach(b => {
+        b.textContent = map[b.dataset.fn][isSecond ? 1 : 0];
+      });
+    }
+
+    degBtn.onclick = () => { isDeg = !isDeg; degBtn.textContent = isDeg ? "DEG" : "RAD"; render(); };
+    sciToggleBtn.onclick = () => {
+      showSci = !showSci;
+      sciGrid.classList.toggle("hidden", !showSci);
+      sciToggleBtn.textContent = showSci ? "علمية" : "أساسية";
+      sciToggleBtn.classList.toggle("active", showSci);
+    };
+    histToggleBtn.onclick = () => {
+      showHist = !showHist;
+      histEl.classList.toggle("open", showHist);
+      histToggleBtn.classList.toggle("active", showHist);
+      render();
+    };
+    secondBtn.onclick = () => { isSecond = !isSecond; updateSecondLabels(); };
+
+    document.querySelectorAll("[data-val]").forEach(btn => {
+      btn.onclick = () => { expr += btn.dataset.val; render(); };
+    });
+
+    document.querySelectorAll("[data-fn]").forEach(btn => {
+      btn.onclick = () => {
+        const key = isSecond ? btn.dataset.alt : btn.dataset.fn;
+        const insertMap = {
+          sin: "sin(", cos: "cos(", tan: "tan(",
+          asin: "asin(", acos: "acos(", atan: "atan(",
+          log: "log(", ln: "ln(", "10pow": "10^(", exp: "exp(",
+          sqrt: "√(", cbrt: "cbrt(", sq: "^2", cb: "^3",
+          fact: "!", mod: "mod"
+        };
+        expr += insertMap[key] || "";
+        render();
+      };
+    });
+
+    document.querySelectorAll("[data-action]").forEach(btn => {
+      btn.onclick = () => {
+        const a = btn.dataset.action;
+        if (a === "clear") { expr = ""; render(); }
+        else if (a === "back") {
+          const suffixes = ["asin(", "acos(", "atan(", "sqrt(", "cbrt(", "sin(", "cos(", "tan(", "log(", "ln(", "exp(", "abs(", "mod", "Ans", "√("];
+          const m = suffixes.find(s => expr.endsWith(s));
+          expr = m ? expr.slice(0, -m.length) : expr.slice(0, -1);
+          render();
+        } else if (a === "inv") {
+          expr = expr ? `1÷(${expr})` : "1÷(";
+          render();
+        } else if (a === "sign") {
+          expr = !expr ? "-" : expr.startsWith("-") ? expr.slice(1) : `-(${expr})`;
+          render();
+        } else if (a === "eq") {
+          if (!expr) return;
+          try {
+            const res = fmt(evalExpr(expr));
+            history.unshift({ e: expr, r: res });
+            lastAns = res;
+            expr = res;
+            render();
+          } catch (e) {
+            render(e.message === "DIV0" ? "لا يمكن القسمة على صفر" : "خطأ في الصيغة");
+          }
+        }
+      };
+    });
+
+    render();
+  </script>
+</body>
+</html>
